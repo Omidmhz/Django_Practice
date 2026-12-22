@@ -16,11 +16,9 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path
-from .views import http_test, json_test
+from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("http-test/", http_test, name="http-test"),
-    path("json-test/", json_test, name="json-test"),
+    path("", include("websiteapp.urls"))
 ]
